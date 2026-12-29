@@ -307,6 +307,11 @@
                     </div>
 
                     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <button type="button" id="btn-header-home"
+                            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5"
+                            title="Torna alla Schermata Iniziale">
+                            🏠 <span class="hidden sm:inline">Home</span>
+                        </button>
                         <label for="header-theme-select" class="sr-only">Seleziona Tema</label>
                         <select id="header-theme-select"
                             class="px-2.5 py-2 rounded-xl bg-[#090d14] border border-pdc-border text-slate-200 text-xs font-bold focus:outline-none focus:border-pdc-emerald transition cursor-pointer"
@@ -350,6 +355,205 @@
 
     <!-- CONTENUTO PRINCIPALE -->
     <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 space-y-6">
+
+        <!-- ========================================== -->
+        <!-- HOME SELECTION (INCONTRO SINGOLO O TORNEO) -->
+        <!-- ========================================== -->
+        <section id="view-home" class="py-6 sm:py-10 space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] px-3 py-1 rounded-full bg-pdc-red/20 text-rose-300 border border-pdc-red/40 inline-block">
+                    Seleziona Modalità di Gioco
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-wide text-white">
+                    Come vuoi giocare oggi?
+                </h2>
+                <p class="text-sm sm:text-base text-slate-400">
+                    Scegli una sfida diretta tra 2 giocatori oppure gestisci l'intero Torneo Ufficiale con Gironi, Classifiche, Tabellone KO e Live Scorer 180.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <!-- CARD 1: INCONTRO SINGOLO -->
+                <div class="bg-pdc-panel border-2 border-pdc-border hover:border-pdc-emerald rounded-3xl p-6 sm:p-8 pdc-card-shadow transition flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-pdc-emerald/10 rounded-full blur-2xl group-hover:bg-pdc-emerald/20 transition"></div>
+                    <div class="space-y-4 relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-pdc-emerald/15 border border-pdc-emerald/40 text-pdc-emerald flex items-center justify-center text-3xl shadow-lg">
+                            🎯
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Partita Diretta 1 vs 1</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white mt-0.5">Incontro Singolo</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Sfida singola rapida tra due giocatori: imposta punteggio di partenza (501, 301, ecc.), regole di apertura/chiusura (Doppia In / Doppia Out) e gioca freccia per freccia con il <strong class="text-white">Live Scorer 180</strong>.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2 text-xs text-slate-400">
+                            <span class="px-2.5 py-1 rounded-lg bg-[#090d14] border border-pdc-border">✓ Stesse regole torneo</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-[#090d14] border border-pdc-border">✓ Checkout suggeriti</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-[#090d14] border border-pdc-border">✓ Statistiche &amp; Medie</span>
+                        </div>
+                    </div>
+                    <div class="pt-6 relative z-10">
+                        <button type="button" id="btn-select-mode-single"
+                            class="w-full py-3.5 px-6 rounded-2xl bg-pdc-emerald hover:bg-emerald-500 text-slate-950 font-display font-bold uppercase tracking-wider text-base shadow-lg transition flex items-center justify-center gap-2 group-hover:scale-[1.02]">
+                            <span>Gioca Incontro Singolo</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARD 2: TORNEO UFFICIALE -->
+                <div class="bg-pdc-panel border-2 border-pdc-border hover:border-pdc-red rounded-3xl p-6 sm:p-8 pdc-card-shadow transition flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-pdc-red/10 rounded-full blur-2xl group-hover:bg-pdc-red/20 transition"></div>
+                    <div class="space-y-4 relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-pdc-red/15 border border-pdc-red/40 text-rose-300 flex items-center justify-center text-3xl shadow-lg">
+                            🏆
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Competizione Ufficiale</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white mt-0.5">Gestione Torneo</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Torneo completo per 4-64 partecipanti: smistamento Gironi A/B, classifica automatica con scontro diretto e scarti, calendario turni bilanciato e tabellone ad eliminazione diretta fino alla Finale.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2 text-xs text-slate-400">
+                            <span class="px-2.5 py-1 rounded-lg bg-[#090d14] border border-pdc-border">✓ Gironi A &amp; B</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-[#090d14] border border-pdc-border">✓ Tabellone KO</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-[#090d14] border border-pdc-border">✓ Max 3 Frecce Record</span>
+                        </div>
+                    </div>
+                    <div class="pt-6 relative z-10">
+                        <button type="button" id="btn-select-mode-tournament"
+                            class="w-full py-3.5 px-6 rounded-2xl bg-pdc-red hover:bg-rose-600 text-white font-display font-bold uppercase tracking-wider text-base shadow-lg transition flex items-center justify-center gap-2 group-hover:scale-[1.02]">
+                            <span>Accedi al Torneo</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: INCONTRO SINGOLO (CONFIG + LIVE)    -->
+        <!-- ========================================== -->
+        <section id="view-single-match" class="hidden space-y-6 max-w-4xl mx-auto">
+            <!-- Header Incontro Singolo -->
+            <div class="bg-pdc-panel border border-pdc-border rounded-2xl p-5 pdc-card-shadow flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-pdc-emerald/15 border border-pdc-emerald/40 text-pdc-emerald font-display font-bold text-lg flex items-center justify-center">🎯</span>
+                    <div>
+                        <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-white">Incontro Singolo</h2>
+                        <p class="text-xs text-slate-400">Sfida 1 vs 1 con la stessa configurazione di regole e Live Scorer del torneo</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-single-back-home"
+                        class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold uppercase tracking-wider transition">
+                        ← Torna alla Home
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card Configurazione Incontro Singolo -->
+            <div class="bg-pdc-panel border border-pdc-border rounded-2xl p-5 sm:p-6 pdc-card-shadow space-y-6">
+                <!-- Giocatori -->
+                <div class="space-y-3">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-pdc-border pb-2">1. Giocatori in Sfida</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label for="single-p1-name" class="block text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                                Giocatore 1 (Tira per primo)
+                            </label>
+                            <input type="text" id="single-p1-name" value="Giocatore 1" maxlength="30"
+                                class="w-full bg-[#090d14] border border-pdc-border rounded-xl px-4 py-3 text-sm text-white font-bold focus:outline-none focus:border-pdc-emerald transition"
+                                placeholder="Nome Giocatore 1">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="single-p2-name" class="block text-xs font-bold text-pdc-gold uppercase tracking-wider">
+                                Giocatore 2
+                            </label>
+                            <input type="text" id="single-p2-name" value="Giocatore 2" maxlength="30"
+                                class="w-full bg-[#090d14] border border-pdc-border rounded-xl px-4 py-3 text-sm text-white font-bold focus:outline-none focus:border-pdc-gold transition"
+                                placeholder="Nome Giocatore 2">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regole Partita (Stesse del torneo) -->
+                <div class="space-y-3">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-pdc-border pb-2">2. Regolamento Partita (Sincronizzato con il Torneo)</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label for="single-start-score" class="block text-xs font-bold text-slate-300 mb-1">
+                                Partenza Leg
+                            </label>
+                            <select id="single-start-score" class="w-full bg-[#090d14] border border-pdc-border rounded-xl px-3 py-2.5 text-sm text-pdc-emerald font-bold focus:outline-none focus:border-pdc-emerald">
+                                <option value="101">101</option>
+                                <option value="201">201</option>
+                                <option value="301">301</option>
+                                <option value="401">401</option>
+                                <option value="501" selected>501</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="single-double-in" class="block text-xs font-bold text-slate-300 mb-1">
+                                Apertura (In)
+                            </label>
+                            <select id="single-double-in" class="w-full bg-[#090d14] border border-pdc-border rounded-xl px-3 py-2.5 text-sm text-white font-semibold focus:outline-none focus:border-pdc-emerald">
+                                <option value="false">Libera (SI)</option>
+                                <option value="true">Doppia (DI)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="single-double-out" class="block text-xs font-bold text-slate-300 mb-1">
+                                Chiusura (Out)
+                            </label>
+                            <select id="single-double-out" class="w-full bg-[#090d14] border border-pdc-border rounded-xl px-3 py-2.5 text-sm text-pdc-emerald font-bold focus:outline-none focus:border-pdc-emerald">
+                                <option value="true">Doppia (DO)</option>
+                                <option value="false">Libera (SO)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lunghezza Incontro (Target Leg) -->
+                <div class="space-y-3">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-pdc-border pb-2">3. Formula Sfida</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="single-target-legs" class="block text-xs font-bold text-slate-300 mb-1">
+                                Vince chi si aggiudica (Legs)
+                            </label>
+                            <select id="single-target-legs" class="w-full bg-[#090d14] border border-pdc-border rounded-xl px-3 py-2.5 text-sm text-white font-bold focus:outline-none focus:border-pdc-emerald">
+                                <option value="1">1 Leg (Secco)</option>
+                                <option value="2">Al meglio dei 3 (Primo a 2 Leg)</option>
+                                <option value="3" selected>Al meglio dei 5 (Primo a 3 Leg)</option>
+                                <option value="4">Al meglio dei 7 (Primo a 4 Leg)</option>
+                                <option value="5">Al meglio dei 9 (Primo a 5 Leg)</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button type="button" id="btn-start-single-live"
+                                class="w-full py-2.5 px-5 rounded-xl bg-gradient-to-r from-pdc-emerald to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-display font-bold uppercase tracking-wider text-sm shadow-lg transition flex items-center justify-center gap-2">
+                                <span>🎯 Avvia Live Scorer 180</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risultato Ultimo Incontro Singolo (se presente) -->
+                <div id="single-last-result-box" class="hidden bg-[#090d14] border border-pdc-border rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+                        <span>Ultimo Incontro Concluso</span>
+                        <span id="single-last-winner-badge" class="px-2 py-0.5 rounded bg-pdc-emerald/15 text-emerald-300 border border-pdc-emerald/30">Vittoria</span>
+                    </div>
+                    <div id="single-last-score-display" class="font-display text-2xl font-bold text-white text-center py-1">
+                        -
+                    </div>
+                    <div id="single-last-details" class="text-xs text-slate-400 text-center"></div>
+                </div>
+            </div>
+        </section>
 
         <!-- ========================================== -->
         <!-- TAB 1: CONFIGURAZIONE TORNEO               -->
@@ -962,7 +1166,8 @@
         (function () {
             'use strict';
 
-            const STORAGE_KEY = 'marvulli_darts_2027_v9';
+            const STORAGE_KEY = 'marvulli_darts_2027_v10';
+            const VALID_MODES = ['home', 'tournament', 'single'];
             const VALID_TABS = ['setup', 'highscores', 'groups', 'schedule', 'knockout'];
             const VALID_KO_SIZES = [4, 8, 16, 32, 64];
             const VALID_TIEBREAKERS = ['h2h', 'residual', 'high3'];
@@ -1094,6 +1299,7 @@
                 const count = clampInt(playerCount, 4, 64);
                 const koSize = autoCalibrateKoSize(count);
                 const s = {
+                    currentAppMode: 'home', // 'home' | 'tournament' | 'single'
                     activeTab: 'setup',
                     theme: 'pdc-dark',
                     pointsPerWin: 2,
@@ -1105,7 +1311,13 @@
                     players: createDefaultPlayers(count),
                     groupMatches: [],
                     scheduleOrder: [],
-                    koBracket: createEmptyKoBracket(koSize)
+                    koBracket: createEmptyKoBracket(koSize),
+                    singleMatch: {
+                        p1Name: 'Giocatore 1',
+                        p2Name: 'Giocatore 2',
+                        targetLegs: 3,
+                        lastResult: null
+                    }
                 };
                 rebuildGroupMatches(s, false);
                 return s;
@@ -1181,11 +1393,12 @@
 
             function loadState() {
                 try {
-                    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('marvulli_darts_2027_v8') || localStorage.getItem('marvulli_darts_2027_v5');
+                    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('marvulli_darts_2027_v9') || localStorage.getItem('marvulli_darts_2027_v8') || localStorage.getItem('marvulli_darts_2027_v5');
                     if (!raw) return;
                     const parsed = JSON.parse(raw);
                     if (!parsed || !Array.isArray(parsed.players) || parsed.players.length < 4) return;
 
+                    state.currentAppMode = VALID_MODES.indexOf(parsed.currentAppMode) !== -1 ? parsed.currentAppMode : 'home';
                     state.activeTab = VALID_TABS.indexOf(parsed.activeTab) !== -1 ? parsed.activeTab : 'setup';
                     if (parsed.theme === 'dark') state.theme = 'pdc-dark';
                     else if (parsed.theme === 'light') state.theme = 'broadcast-light';
@@ -1196,6 +1409,15 @@
                     state.doubleIn = Boolean(parsed.doubleIn);
                     state.doubleOut = parsed.doubleOut !== undefined ? Boolean(parsed.doubleOut) : true;
                     state.koSize = VALID_KO_SIZES.indexOf(Number(parsed.koSize)) !== -1 ? Number(parsed.koSize) : autoCalibrateKoSize(parsed.players.length);
+
+                    if (parsed.singleMatch) {
+                        state.singleMatch = {
+                            p1Name: (parsed.singleMatch.p1Name && String(parsed.singleMatch.p1Name).trim()) ? String(parsed.singleMatch.p1Name).trim() : 'Giocatore 1',
+                            p2Name: (parsed.singleMatch.p2Name && String(parsed.singleMatch.p2Name).trim()) ? String(parsed.singleMatch.p2Name).trim() : 'Giocatore 2',
+                            targetLegs: clampInt(parsed.singleMatch.targetLegs, 1, 9),
+                            lastResult: parsed.singleMatch.lastResult || null
+                        };
+                    }
 
                     if (Array.isArray(parsed.tiebreakers) && parsed.tiebreakers.length === 3 &&
                         VALID_TIEBREAKERS.every(function (t) { return parsed.tiebreakers.indexOf(t) !== -1; })) {
@@ -1629,6 +1851,10 @@
 
             function getPlayerName(id) {
                 if (id === 'BYE') return 'BYE (Passa il turno)';
+                if (liveSession && liveSession.mode === 'single') {
+                    if (id === 'single_p1') return (state.singleMatch && state.singleMatch.p1Name) || 'Giocatore 1';
+                    if (id === 'single_p2') return (state.singleMatch && state.singleMatch.p2Name) || 'Giocatore 2';
+                }
                 const p = getPlayerById(id);
                 return p ? p.name : 'Da definire';
             }
@@ -1639,11 +1865,92 @@
             function renderAll() {
                 applyTheme(state.theme);
                 renderHeaderAndTabs();
+                renderHomeAndModes();
+                renderSingleMatchView();
                 renderSetupView();
                 renderHighscoresView();
                 renderGroupsView();
                 renderScheduleView();
                 renderKnockoutView();
+            }
+
+            function renderHomeAndModes() {
+                const mode = state.currentAppMode || 'home';
+                const homeSec = document.getElementById('view-home');
+                const singleSec = document.getElementById('view-single-match');
+                const mainTabsNav = document.getElementById('main-tabs');
+                const btnHeaderHome = document.getElementById('btn-header-home');
+
+                if (homeSec) {
+                    if (mode === 'home') homeSec.classList.remove('hidden');
+                    else homeSec.classList.add('hidden');
+                }
+
+                if (singleSec) {
+                    if (mode === 'single') singleSec.classList.remove('hidden');
+                    else singleSec.classList.add('hidden');
+                }
+
+                // In modalità torneo mostriamo la navbar delle schede e i rispettivi tab
+                if (mainTabsNav) {
+                    if (mode === 'tournament') mainTabsNav.classList.remove('hidden');
+                    else mainTabsNav.classList.add('hidden');
+                }
+
+                // Mostra/nascondi le schede del torneo
+                VALID_TABS.forEach(function (t) {
+                    const sec = document.getElementById('view-' + t);
+                    if (sec) {
+                        if (mode === 'tournament' && t === state.activeTab) {
+                            sec.classList.remove('hidden');
+                        } else {
+                            sec.classList.add('hidden');
+                        }
+                    }
+                });
+
+                // Pulsante home in header
+                if (btnHeaderHome) {
+                    if (mode === 'home') btnHeaderHome.classList.add('hidden');
+                    else btnHeaderHome.classList.remove('hidden');
+                }
+            }
+
+            function renderSingleMatchView() {
+                if (!state.singleMatch) {
+                    state.singleMatch = { p1Name: 'Giocatore 1', p2Name: 'Giocatore 2', targetLegs: 3, lastResult: null };
+                }
+                const inpP1 = document.getElementById('single-p1-name');
+                const inpP2 = document.getElementById('single-p2-name');
+                const selLegs = document.getElementById('single-target-legs');
+                const selScore = document.getElementById('single-start-score');
+                const selDi = document.getElementById('single-double-in');
+                const selDo = document.getElementById('single-double-out');
+
+                if (inpP1 && document.activeElement !== inpP1) inpP1.value = state.singleMatch.p1Name;
+                if (inpP2 && document.activeElement !== inpP2) inpP2.value = state.singleMatch.p2Name;
+                if (selLegs) selLegs.value = String(state.singleMatch.targetLegs || 3);
+                if (selScore) selScore.value = String(state.startScore);
+                if (selDi) selDi.value = String(state.doubleIn);
+                if (selDo) selDo.value = String(state.doubleOut);
+
+                // Box Ultimo Risultato
+                const resBox = document.getElementById('single-last-result-box');
+                const resScore = document.getElementById('single-last-score-display');
+                const resBadge = document.getElementById('single-last-winner-badge');
+                const resDetails = document.getElementById('single-last-details');
+
+                if (resBox && resScore && resBadge && resDetails) {
+                    if (state.singleMatch.lastResult) {
+                        const r = state.singleMatch.lastResult;
+                        resBox.classList.remove('hidden');
+                        resScore.textContent = r.p1Name + '  ' + r.p1Legs + ' - ' + r.p2Legs + '  ' + r.p2Name;
+                        resBadge.textContent = 'Vincitore: ' + (r.winnerName || 'N/D');
+                        resDetails.textContent = 'Formato: ' + r.startScore + ' (' + (r.doubleIn ? 'DI' : 'SI') + '/' + (r.doubleOut ? 'DO' : 'SO') + ') • Max 3 Frecce: ' + r.p1Name + ' (' + r.p1MaxVisit + ') - ' + r.p2Name + ' (' + r.p2MaxVisit + ')';
+                    } else {
+                        resBox.classList.add('hidden');
+                    }
+                }
             }
 
             function renderHeaderAndTabs() {
@@ -2171,6 +2478,13 @@
                     p1Id = gm.p1;
                     p2Id = gm.p2;
                     contextTitle = 'Fase a Gironi • Girone ' + gm.group + ' (' + state.startScore + ')';
+                } else if (mode === 'single') {
+                    p1Id = 'single_p1';
+                    p2Id = 'single_p2';
+                    const targetLegs = (state.singleMatch && state.singleMatch.targetLegs) || 3;
+                    const inLbl = state.doubleIn ? 'DI' : 'SI';
+                    const outLbl = state.doubleOut ? 'DO' : 'SO';
+                    contextTitle = 'Incontro Singolo 1 vs 1 • ' + state.startScore + ' (' + inLbl + '/' + outLbl + ')';
                 } else {
                     const r = state.koBracket.rounds[refObj.roundIdx];
                     const km = r && r.matches[refObj.matchIdx];
@@ -2186,7 +2500,7 @@
                     contextTitle: contextTitle,
                     p1Id: p1Id,
                     p2Id: p2Id,
-                    targetLegs: 1,
+                    targetLegs: mode === 'single' ? ((state.singleMatch && state.singleMatch.targetLegs) || 3) : 1,
                     legStarter: 1,
                     activeThrower: 1,
                     modifier: 1, // 1 = Singola, 2 = Doppia, 3 = Tripla
@@ -2203,7 +2517,7 @@
                 };
 
                 const legSel = document.getElementById('live-target-legs');
-                if (legSel) legSel.value = '1';
+                if (legSel) legSel.value = String(liveSession.targetLegs);
 
                 const modal = document.getElementById('modal-live-scorer');
                 if (modal) modal.classList.remove('hidden');
@@ -2448,6 +2762,23 @@
                             gm.r2 = liveSession.p2.score;
                         }
                     }
+                } else if (liveSession.mode === 'single') {
+                    const p1Name = (state.singleMatch && state.singleMatch.p1Name) || 'Giocatore 1';
+                    const p2Name = (state.singleMatch && state.singleMatch.p2Name) || 'Giocatore 2';
+                    const winner = liveSession.p1.legs > liveSession.p2.legs ? p1Name : (liveSession.p2.legs > liveSession.p1.legs ? p2Name : 'Pareggio');
+                    state.singleMatch.lastResult = {
+                        p1Name: p1Name,
+                        p2Name: p2Name,
+                        p1Legs: liveSession.p1.legs,
+                        p2Legs: liveSession.p2.legs,
+                        p1MaxVisit: liveSession.p1.maxVisit,
+                        p2MaxVisit: liveSession.p2.maxVisit,
+                        winnerName: winner,
+                        startScore: state.startScore,
+                        doubleIn: state.doubleIn,
+                        doubleOut: state.doubleOut,
+                        date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    };
                 } else {
                     const r = state.koBracket.rounds[liveSession.ref.roundIdx];
                     const km = r && r.matches[liveSession.ref.matchIdx];
@@ -2591,7 +2922,111 @@
             // EVENT LISTENERS
             // ==========================================
             function attachEvents() {
-                // Cambio Scheda
+                // Navigazione Modalità (Home, Incontro Singolo, Torneo)
+                const btnHeaderHome = document.getElementById('btn-header-home');
+                if (btnHeaderHome) {
+                    btnHeaderHome.addEventListener('click', function () {
+                        state.currentAppMode = 'home';
+                        saveState();
+                        renderAll();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                const btnModeSingle = document.getElementById('btn-select-mode-single');
+                if (btnModeSingle) {
+                    btnModeSingle.addEventListener('click', function () {
+                        state.currentAppMode = 'single';
+                        saveState();
+                        renderAll();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                const btnModeTournament = document.getElementById('btn-select-mode-tournament');
+                if (btnModeTournament) {
+                    btnModeTournament.addEventListener('click', function () {
+                        state.currentAppMode = 'tournament';
+                        saveState();
+                        renderAll();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                const btnSingleBack = document.getElementById('btn-single-back-home');
+                if (btnSingleBack) {
+                    btnSingleBack.addEventListener('click', function () {
+                        state.currentAppMode = 'home';
+                        saveState();
+                        renderAll();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                // Input Incontro Singolo: Nomi e Regole sincronizzate
+                const singleP1 = document.getElementById('single-p1-name');
+                if (singleP1) {
+                    singleP1.addEventListener('input', function (e) {
+                        if (!state.singleMatch) state.singleMatch = {};
+                        state.singleMatch.p1Name = e.target.value.trim() || 'Giocatore 1';
+                        saveState();
+                    });
+                }
+
+                const singleP2 = document.getElementById('single-p2-name');
+                if (singleP2) {
+                    singleP2.addEventListener('input', function (e) {
+                        if (!state.singleMatch) state.singleMatch = {};
+                        state.singleMatch.p2Name = e.target.value.trim() || 'Giocatore 2';
+                        saveState();
+                    });
+                }
+
+                const singleTargetLegs = document.getElementById('single-target-legs');
+                if (singleTargetLegs) {
+                    singleTargetLegs.addEventListener('change', function (e) {
+                        if (!state.singleMatch) state.singleMatch = {};
+                        state.singleMatch.targetLegs = clampInt(e.target.value, 1, 9);
+                        saveState();
+                    });
+                }
+
+                // Regole sincronizzate anche dal pannello Incontro Singolo
+                const singleStartScore = document.getElementById('single-start-score');
+                if (singleStartScore) {
+                    singleStartScore.addEventListener('change', function (e) {
+                        state.startScore = Number(e.target.value);
+                        saveState();
+                        renderAll();
+                    });
+                }
+
+                const singleDoubleIn = document.getElementById('single-double-in');
+                if (singleDoubleIn) {
+                    singleDoubleIn.addEventListener('change', function (e) {
+                        state.doubleIn = e.target.value === 'true';
+                        saveState();
+                        renderAll();
+                    });
+                }
+
+                const singleDoubleOut = document.getElementById('single-double-out');
+                if (singleDoubleOut) {
+                    singleDoubleOut.addEventListener('change', function (e) {
+                        state.doubleOut = e.target.value === 'true';
+                        saveState();
+                        renderAll();
+                    });
+                }
+
+                const btnStartSingleLive = document.getElementById('btn-start-single-live');
+                if (btnStartSingleLive) {
+                    btnStartSingleLive.addEventListener('click', function () {
+                        openLiveScorer('single', {});
+                    });
+                }
+
+                // Cambio Scheda Torneo
                 document.getElementById('main-tabs').addEventListener('click', function (e) {
                     const btn = e.target.closest('[data-tab]');
                     if (!btn) return;
