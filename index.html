@@ -301,15 +301,30 @@
             touch-action: manipulation;
         }
 
-        @media (max-width: 767px) {
+        /* Overlay di richiesta orientamento Landscape su dispositivi mobile in Portrait */
+        #live-orientation-warning {
+            display: none;
+        }
+        @media (max-width: 900px) and (orientation: portrait) {
+            #modal-live-scorer:not(.hidden) #live-orientation-warning {
+                display: flex !important;
+            }
+        }
+
+        /* Layout Fullscreen / Adattivo per il Live Scorer su Mobile e Tablet sia in Landscape che in Finestra */
+        @media (max-height: 550px) or (max-width: 900px) {
             #modal-live-scorer {
                 padding: 0 !important;
                 overflow: hidden !important;
                 height: 100vh !important;
                 height: 100dvh !important;
+                width: 100vw !important;
             }
             #modal-live-scorer > div {
                 border-radius: 0 !important;
+                border: none !important;
+                max-width: 100vw !important;
+                width: 100vw !important;
                 min-height: 100vh !important;
                 min-height: 100dvh !important;
                 height: 100dvh !important;
@@ -319,31 +334,98 @@
                 justify-content: space-between !important;
                 overflow: hidden !important;
             }
+            #modal-live-scorer #live-header-bar {
+                padding: 0.25rem 0.6rem !important;
+                flex-shrink: 0 !important;
+            }
+            #modal-live-scorer #live-header-bar h3 {
+                font-size: 0.95rem !important;
+                margin: 0 !important;
+            }
+            #modal-live-scorer #live-header-bar button,
+            #modal-live-scorer #live-header-bar label {
+                padding: 0.25rem 0.4rem !important;
+                font-size: 0.7rem !important;
+                border-radius: 0.4rem !important;
+            }
+
             #live-scorer-main-body {
                 flex: 1 1 auto !important;
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 overflow: hidden !important;
-                padding: 0.35rem 0.5rem !important;
+                padding: 0.25rem 0.5rem !important;
                 gap: 0.25rem !important;
             }
+
+            /* In modalità orizzontale/landscape, posiziona le card P1 e P2 e la tastiera in modo ultra-compatto */
             #modal-live-scorer .live-scorer-grid {
                 gap: 0.35rem !important;
+                flex-shrink: 0 !important;
             }
             #live-card-p1, #live-card-p2 {
-                padding: 0.4rem 0.5rem !important;
-                gap: 0.25rem !important;
+                padding: 0.25rem 0.4rem !important;
+                gap: 0.15rem !important;
+                border-radius: 0.6rem !important;
+                border-width: 1.5px !important;
+            }
+            #live-score-p1, #live-score-p2 {
+                font-size: 1.85rem !important;
+                line-height: 1 !important;
+            }
+            #live-name-p1, #live-name-p2 {
+                font-size: 0.85rem !important;
+            }
+            #live-checkout-p1, #live-checkout-p2 {
+                padding: 0.1rem 0.3rem !important;
+                font-size: 0.7rem !important;
+                min-height: 20px !important;
+                border-radius: 0.35rem !important;
+            }
+            #live-card-p1 .pt-1\.5, #live-card-p2 .pt-1\.5 {
+                padding-top: 0.15rem !important;
+            }
+            #modal-live-scorer [id^="live-p1-dart-"],
+            #modal-live-scorer [id^="live-p2-dart-"] {
+                padding: 0.15rem !important;
+                border-radius: 0.4rem !important;
+            }
+            #modal-live-scorer [id^="live-p1-dart-"] .font-display,
+            #modal-live-scorer [id^="live-p2-dart-"] .font-display {
+                font-size: 0.85rem !important;
+                margin-top: 0 !important;
+            }
+
+            /* Sezione tastiera compatta */
+            #live-keypad-panel {
+                padding: 0.25rem 0.4rem !important;
+                gap: 0.2rem !important;
+                border-radius: 0.6rem !important;
+                flex: 1 1 auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
             }
             #modal-live-scorer .dart-num-btn {
-                min-height: 36px !important;
-                font-size: 1.05rem !important;
+                min-height: 28px !important;
+                font-size: 0.95rem !important;
                 padding: 0 !important;
+                border-radius: 0.35rem !important;
             }
             #btn-mod-double, #btn-mod-triple, #btn-live-undo, #btn-live-next-turn {
-                padding-top: 0.4rem !important;
-                padding-bottom: 0.4rem !important;
-                font-size: 0.75rem !important;
+                padding-top: 0.25rem !important;
+                padding-bottom: 0.25rem !important;
+                font-size: 0.7rem !important;
+                border-radius: 0.4rem !important;
+            }
+            #live-settings-audio-row {
+                padding-top: 0.15rem !important;
+                font-size: 0.65rem !important;
+            }
+            #live-settings-audio-row button {
+                padding: 0.15rem 0.35rem !important;
+                font-size: 0.65rem !important;
             }
         }
 
@@ -1035,9 +1117,30 @@
 
     <!-- MODAL LIVE MATCH SCORER (STILE DARTS SCORER 180 - DART COUNTER) -->
     <div id="modal-live-scorer" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-1.5 sm:p-4 overflow-y-auto">
+        <!-- Overlay Avviso Ruota Schermo per Landscape (mostrato solo in Portrait su dispositivi mobile) -->
+        <div id="live-orientation-warning" class="fixed inset-0 z-50 bg-[#070a0f]/95 backdrop-blur-md flex-col items-center justify-center p-6 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-pdc-gold/20 border border-pdc-gold/40 flex items-center justify-center text-3xl mb-4 animate-bounce">
+                🔄
+            </div>
+            <h4 class="font-display text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mb-2">
+                Ruota il dispositivo in Orizzontale
+            </h4>
+            <p class="text-sm text-slate-300 max-w-sm mb-5 leading-relaxed">
+                Per una visualizzazione ottimale a schermo intero senza scorrimento e con tutti i pulsanti visibili, il Live Scorer è studiato in modalità <strong class="text-pdc-gold">Landscape (Orizzontale)</strong>.
+            </p>
+            <div class="flex items-center gap-3">
+                <button type="button" id="btn-force-landscape-req" class="px-4 py-2.5 rounded-xl bg-pdc-emerald hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg transition">
+                    📱 Blocca Orizzontale
+                </button>
+                <button type="button" id="btn-dismiss-landscape-warning" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs uppercase tracking-wider transition">
+                    Continua Comunque
+                </button>
+            </div>
+        </div>
+
         <div class="bg-pdc-panel border border-pdc-border rounded-2xl max-w-5xl w-full my-auto pdc-card-shadow overflow-hidden">
             <!-- Header Scorer -->
-            <div class="px-3 sm:px-5 py-3 bg-[#090d14] border-b border-pdc-border flex flex-wrap items-center justify-between gap-2.5">
+            <div id="live-header-bar" class="px-3 sm:px-5 py-3 bg-[#090d14] border-b border-pdc-border flex flex-wrap items-center justify-between gap-2.5">
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
                         <span class="px-2 py-0.5 rounded bg-pdc-red/20 border border-pdc-red/40 text-rose-300 text-[10px] font-bold uppercase tracking-widest">180 Dart Counter</span>
@@ -1218,7 +1321,7 @@
                 </div>
 
                 <!-- Tastiera Darts Scorer 180 (Freccia per Freccia: 0-20, 25, 50 + Doppie e Triple) -->
-                <div class="bg-[#090d14] border border-pdc-border rounded-2xl p-3 sm:p-4 space-y-3">
+                <div id="live-keypad-panel" class="bg-[#090d14] border border-pdc-border rounded-2xl p-3 sm:p-4 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-300">
                             Al tiro: <span id="live-active-thrower" class="text-pdc-emerald font-black text-sm sm:text-base">-</span>
@@ -1273,7 +1376,7 @@
                     </div>
 
                     <!-- IMPOSTAZIONI AUDIO & VOCE RUSS BRAY -->
-                    <div class="pt-2.5 border-t border-pdc-border/70 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                    <div id="live-settings-audio-row" class="pt-2.5 border-t border-pdc-border/70 flex flex-wrap items-center justify-between gap-2.5 text-xs">
                         <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                             <!-- Toggle Suoni Tasti -->
                             <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none">
@@ -2801,12 +2904,29 @@
                 if (!fsElem) {
                     const req = modal.requestFullscreen || modal.webkitRequestFullscreen || modal.msRequestFullscreen;
                     if (req) {
-                        req.call(modal).catch(function () {
+                        req.call(modal).then(function () {
+                            tryLockLandscape();
+                        }).catch(function () {
                             // Ignora blocco autoplay o restrizioni user gesture del browser
+                            tryLockLandscape();
                         });
+                    } else {
+                        tryLockLandscape();
                     }
+                } else {
+                    tryLockLandscape();
                 }
                 updateFullscreenButton(true);
+            }
+
+            function tryLockLandscape() {
+                try {
+                    if (screen.orientation && typeof screen.orientation.lock === 'function') {
+                        screen.orientation.lock('landscape').catch(function () {
+                            // Non supportato o richiede interazione utente specifica
+                        });
+                    }
+                } catch (err) {}
             }
 
             function exitLiveFullscreen() {
@@ -2817,6 +2937,11 @@
                         exit.call(document).catch(function () {});
                     }
                 }
+                try {
+                    if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+                        screen.orientation.unlock();
+                    }
+                } catch (err) {}
                 updateFullscreenButton(false);
             }
 
@@ -3923,15 +4048,34 @@
                     renderLiveScorer();
                 });
 
-                // Tocco rapido su una combinazione di chiusura suggerita
-                document.getElementById('live-checkout-combos').addEventListener('click', function (e) {
-                    const cBtn = e.target.closest('[data-quick-throw-base]');
-                    if (!cBtn) return;
-                    const base = Number(cBtn.getAttribute('data-quick-throw-base'));
-                    const mult = Number(cBtn.getAttribute('data-quick-throw-mult'));
-                    playDartClickSound(mult === 2 ? 'double' : mult === 3 ? 'triple' : 'click');
-                    handleDartThrow(base, mult);
-                });
+                // Tocco rapido su una combinazione di chiusura suggerita (se presente)
+                const checkoutCombosEl = document.getElementById('live-checkout-combos');
+                if (checkoutCombosEl) {
+                    checkoutCombosEl.addEventListener('click', function (e) {
+                        const cBtn = e.target.closest('[data-quick-throw-base]');
+                        if (!cBtn) return;
+                        const base = Number(cBtn.getAttribute('data-quick-throw-base'));
+                        const mult = Number(cBtn.getAttribute('data-quick-throw-mult'));
+                        playDartClickSound(mult === 2 ? 'double' : mult === 3 ? 'triple' : 'click');
+                        handleDartThrow(base, mult);
+                    });
+                }
+
+                // Gestione avviso e forzatura Landscape per Live Scorer
+                const btnForceLandscape = document.getElementById('btn-force-landscape-req');
+                if (btnForceLandscape) {
+                    btnForceLandscape.addEventListener('click', function () {
+                        enterLiveFullscreen();
+                        tryLockLandscape();
+                    });
+                }
+                const btnDismissLandscape = document.getElementById('btn-dismiss-landscape-warning');
+                if (btnDismissLandscape) {
+                    btnDismissLandscape.addEventListener('click', function () {
+                        const warn = document.getElementById('live-orientation-warning');
+                        if (warn) warn.style.display = 'none';
+                    });
+                }
 
                 // Controlli Impostazioni Audio del Live Scorer
                 const soundClicksToggle = document.getElementById('live-sound-clicks-toggle');
