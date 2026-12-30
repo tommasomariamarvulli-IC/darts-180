@@ -301,14 +301,9 @@
             touch-action: manipulation;
         }
 
-        /* Overlay di richiesta orientamento Landscape su dispositivi mobile in Portrait (solo smartphone) */
+        /* Overlay di orientamento rimosso per garantire accesso immediato su ogni browser e PC */
         #live-orientation-warning {
-            display: none;
-        }
-        @media (max-width: 767px) and (orientation: portrait) {
-            #modal-live-scorer:not(.hidden) #live-orientation-warning {
-                display: flex !important;
-            }
+            display: none !important;
         }
 
         /* 1. Modalità Schermo Intero Nativo (PC, Tablet, Mobile) */
@@ -1146,27 +1141,6 @@
 
     <!-- MODAL LIVE MATCH SCORER (STILE DARTS SCORER 180 - DART COUNTER) -->
     <div id="modal-live-scorer" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-1.5 sm:p-4 overflow-y-auto">
-        <!-- Overlay Avviso Ruota Schermo per Landscape (mostrato solo in Portrait su dispositivi mobile) -->
-        <div id="live-orientation-warning" class="fixed inset-0 z-50 bg-[#070a0f]/95 backdrop-blur-md flex-col items-center justify-center p-6 text-center">
-            <div class="w-16 h-16 rounded-2xl bg-pdc-gold/20 border border-pdc-gold/40 flex items-center justify-center text-3xl mb-4 animate-bounce">
-                🔄
-            </div>
-            <h4 class="font-display text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mb-2">
-                Ruota il dispositivo in Orizzontale
-            </h4>
-            <p class="text-sm text-slate-300 max-w-sm mb-5 leading-relaxed">
-                Per una visualizzazione ottimale a schermo intero senza scorrimento e con tutti i pulsanti visibili, il Live Scorer è studiato in modalità <strong class="text-pdc-gold">Landscape (Orizzontale)</strong>.
-            </p>
-            <div class="flex items-center gap-3">
-                <button type="button" id="btn-force-landscape-req" class="px-4 py-2.5 rounded-xl bg-pdc-emerald hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg transition">
-                    📱 Blocca Orizzontale
-                </button>
-                <button type="button" id="btn-dismiss-landscape-warning" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs uppercase tracking-wider transition">
-                    Continua Comunque
-                </button>
-            </div>
-        </div>
-
         <div class="bg-pdc-panel border border-pdc-border rounded-2xl max-w-5xl w-full my-auto pdc-card-shadow overflow-hidden">
             <!-- Header Scorer -->
             <div id="live-header-bar" class="px-3 sm:px-5 py-3 bg-[#090d14] border-b border-pdc-border flex flex-wrap items-center justify-between gap-2.5">
@@ -4100,22 +4074,6 @@
                         const mult = Number(cBtn.getAttribute('data-quick-throw-mult'));
                         playDartClickSound(mult === 2 ? 'double' : mult === 3 ? 'triple' : 'click');
                         handleDartThrow(base, mult);
-                    });
-                }
-
-                // Gestione avviso e forzatura Landscape per Live Scorer
-                const btnForceLandscape = document.getElementById('btn-force-landscape-req');
-                if (btnForceLandscape) {
-                    btnForceLandscape.addEventListener('click', function () {
-                        enterLiveFullscreen();
-                        tryLockLandscape();
-                    });
-                }
-                const btnDismissLandscape = document.getElementById('btn-dismiss-landscape-warning');
-                if (btnDismissLandscape) {
-                    btnDismissLandscape.addEventListener('click', function () {
-                        const warn = document.getElementById('live-orientation-warning');
-                        if (warn) warn.style.display = 'none';
                     });
                 }
 
