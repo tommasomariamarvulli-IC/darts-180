@@ -1149,6 +1149,37 @@
 
                     <!-- Cronologia Mani -->
                     <div id="live-history-list" class="flex flex-wrap gap-1.5 pt-2 border-t border-pdc-border/50 max-h-20 overflow-y-auto text-[11px]"></div>
+
+                    <!-- IMPOSTAZIONI AUDIO & VOCE RUSS BRAY -->
+                    <div class="pt-2.5 border-t border-pdc-border/70 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <!-- Toggle Suoni Tasti -->
+                            <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none">
+                                <input type="checkbox" id="live-sound-clicks-toggle" checked class="rounded border-pdc-border bg-[#101620] text-pdc-emerald focus:ring-0">
+                                <span class="font-semibold">🔊 Clic Tasti</span>
+                            </label>
+
+                            <!-- Toggle Voce Annunciatore -->
+                            <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none">
+                                <input type="checkbox" id="live-voice-toggle" checked class="rounded border-pdc-border bg-[#101620] text-pdc-emerald focus:ring-0">
+                                <span class="font-semibold">🎙️ Voce Arbitro (Russ Bray)</span>
+                            </label>
+                        </div>
+
+                        <!-- Selettore Profilo Voce & Test -->
+                        <div class="flex items-center gap-2">
+                            <label for="live-voice-profile" class="sr-only">Timbro Voce</label>
+                            <select id="live-voice-profile" class="bg-[#101620] border border-pdc-border rounded-xl px-2.5 py-1.5 text-pdc-gold font-bold text-xs focus:outline-none focus:border-pdc-gold cursor-pointer" title="Scegli il timbro dell'annunciatore">
+                                <option value="russ-gravel">🎙️ Russ Bray (Graffiante / Basso)</option>
+                                <option value="russ-boom">💥 Russ Bray (Potente / Booming)</option>
+                                <option value="pdc-standard">🎯 PDC Referee (Energico UK)</option>
+                                <option value="system-natural">🗣️ Voce Naturale di Sistema</option>
+                            </select>
+                            <button type="button" id="btn-live-test-voice" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold transition flex items-center gap-1" title="Ascolta un esempio (es. 180!)">
+                                ▶ Prova 180
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1166,7 +1197,7 @@
         (function () {
             'use strict';
 
-            const STORAGE_KEY = 'marvulli_darts_2027_v10';
+            const STORAGE_KEY = 'marvulli_darts_2027_v11';
             const VALID_MODES = ['home', 'tournament', 'single'];
             const VALID_TABS = ['setup', 'highscores', 'groups', 'schedule', 'knockout'];
             const VALID_KO_SIZES = [4, 8, 16, 32, 64];
@@ -1317,6 +1348,11 @@
                         p2Name: 'Giocatore 2',
                         targetLegs: 3,
                         lastResult: null
+                    },
+                    soundSettings: {
+                        clicks: true,
+                        voice: true,
+                        voiceProfile: 'russ-gravel'
                     }
                 };
                 rebuildGroupMatches(s, false);
@@ -1417,6 +1453,16 @@
                             targetLegs: clampInt(parsed.singleMatch.targetLegs, 1, 9),
                             lastResult: parsed.singleMatch.lastResult || null
                         };
+                    }
+
+                    if (parsed.soundSettings) {
+                        state.soundSettings = {
+                            clicks: parsed.soundSettings.clicks !== false,
+                            voice: parsed.soundSettings.voice !== false,
+                            voiceProfile: ['russ-gravel', 'russ-boom', 'pdc-standard', 'system-natural'].indexOf(parsed.soundSettings.voiceProfile) !== -1 ? parsed.soundSettings.voiceProfile : 'russ-gravel'
+                        };
+                    } else {
+                        state.soundSettings = { clicks: true, voice: true, voiceProfile: 'russ-gravel' };
                     }
 
                     if (Array.isArray(parsed.tiebreakers) && parsed.tiebreakers.length === 3 &&
@@ -2455,6 +2501,129 @@
                 return results;
             }
 
+            // ==========================================
+            // EFFETTI AUDIO & VOCE ANNUNCIATORE (RUSS BRAY)
+            // ==========================================
+            let audioCtx = null;
+            function getAudioContext() {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(function () {});
+                }
+                return audioCtx;
+            }
+
+            // Suono leggero di pressione tasti (Thud/Click analogico bersaglio)
+            function playDartClickSound(type) {
+                if (!state.soundSettings || !state.soundSettings.clicks) return;
+                try {
+                    const ctx = getAudioContext();
+                    if (!ctx) return;
+                    const now = ctx.currentTime;
+
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+
+                    // Frequenze per simulare l'impatto o il tocco
+                    if (type === 'double') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(320, now);
+                        osc.frequency.exponentialRampToValueAtTime(120, now + 0.06);
+                        gain.gain.setValueAtTime(0.09, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    } else if (type === 'triple') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(440, now);
+                        osc.frequency.exponentialRampToValueAtTime(140, now + 0.07);
+                        gain.gain.setValueAtTime(0.11, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    } else if (type === 'bust') {
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(150, now);
+                        osc.frequency.exponentialRampToValueAtTime(60, now + 0.18);
+                        gain.gain.setValueAtTime(0.12, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    } else {
+                        // Click standard morbido
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(240, now);
+                        osc.frequency.exponentialRampToValueAtTime(80, now + 0.04);
+                        gain.gain.setValueAtTime(0.08, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                    }
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } catch (e) {
+                    // AudioContext non consentito senza interazione o non supportato
+                }
+            }
+
+            // Annunciatore Russ Bray / PDC per punteggio 3 frecce
+            function announceScore(score, isSpecial) {
+                if (!state.soundSettings || !state.soundSettings.voice) return;
+                if (!('speechSynthesis' in window)) return;
+
+                try {
+                    window.speechSynthesis.cancel(); // Annulla frasi precedenti
+
+                    let phrase = '';
+                    if (isSpecial === 'bust') {
+                        phrase = 'Bust!';
+                    } else if (score === 180) {
+                        phrase = 'ONE HUNDRED AND EIGHTY!';
+                    } else if (score === 0) {
+                        phrase = 'No score!';
+                    } else {
+                        phrase = String(score);
+                    }
+
+                    const utter = new SpeechSynthesisUtterance(phrase);
+                    const profile = (state.soundSettings && state.soundSettings.voiceProfile) || 'russ-gravel';
+
+                    // Cerca prima voci inglesi (UK o US)
+                    const voices = window.speechSynthesis.getVoices();
+                    const enUk = voices.find(function (v) { return v.lang.indexOf('en-GB') !== -1 || v.lang.indexOf('en_GB') !== -1; });
+                    const enAny = voices.find(function (v) { return v.lang.indexOf('en') === 0; });
+                    const chosenVoice = enUk || enAny || (voices.length > 0 ? voices[0] : null);
+
+                    if (chosenVoice) utter.voice = chosenVoice;
+                    utter.lang = chosenVoice ? chosenVoice.lang : 'en-GB';
+
+                    // Parametri per simulare il celebre timbro rauco e profondo di Russ Bray
+                    if (profile === 'russ-gravel') {
+                        // Basso, ruvido e scandito
+                        utter.pitch = score === 180 ? 0.65 : 0.55;
+                        utter.rate = score === 180 ? 0.85 : 0.88;
+                        utter.volume = 1.0;
+                    } else if (profile === 'russ-boom') {
+                        // Molto basso e possente
+                        utter.pitch = 0.45;
+                        utter.rate = 0.82;
+                        utter.volume = 1.0;
+                    } else if (profile === 'pdc-standard') {
+                        // Timbro arbitro televisivo PDC (chiaro ed energico)
+                        utter.pitch = 0.8;
+                        utter.rate = 1.0;
+                        utter.volume = 1.0;
+                    } else {
+                        // Sistema naturale
+                        utter.pitch = 1.0;
+                        utter.rate = 1.0;
+                        utter.volume = 1.0;
+                    }
+
+                    window.speechSynthesis.speak(utter);
+                } catch (err) {
+                    console.warn('Sintesi vocale non riuscita:', err);
+                }
+            }
+
             function initLiveKeypad() {
                 const grid = document.getElementById('live-numbers-grid');
                 if (!grid) return;
@@ -2633,6 +2802,7 @@
                     const thrownInVisit = liveSession.currentVisit.length + 1;
                     liveSession.statusMsg = '💥 BUST! Punteggio riportato a ' + player.score;
                     liveSession.visitHistory.unshift(getPlayerName(liveSession[pKey + 'Id']) + ': BUST (' + thrownInVisit + 'F)');
+                    announceScore(0, 'bust');
                     liveSession.currentVisit = [];
                     liveSession.activeThrower = liveSession.activeThrower === 1 ? 2 : 1;
                     const nextP = liveSession[liveSession.activeThrower === 1 ? 'p1' : 'p2'];
@@ -2706,6 +2876,9 @@
                 } else {
                     liveSession.statusMsg = 'Mano conclusa: ' + visitSum + ' punti.';
                 }
+
+                // Annuncio punteggio dopo 3 frecce (Voce Russ Bray)
+                announceScore(visitSum, null);
 
                 liveSession.currentVisit = [];
                 liveSession.activeThrower = liveSession.activeThrower === 1 ? 2 : 1;
@@ -2916,6 +3089,15 @@
                 histEl.innerHTML = liveSession.visitHistory.slice(0, 12).map(function (h) {
                     return '<span class="px-2 py-0.5 rounded-lg bg-[#101620] border border-pdc-border text-slate-300">' + escapeHtml(h) + '</span>';
                 }).join('');
+
+                // Sincronizza controlli audio nel Live Scorer
+                const soundClicksToggle = document.getElementById('live-sound-clicks-toggle');
+                const soundVoiceToggle = document.getElementById('live-voice-toggle');
+                const soundProfileSel = document.getElementById('live-voice-profile');
+
+                if (soundClicksToggle) soundClicksToggle.checked = Boolean(state.soundSettings && state.soundSettings.clicks);
+                if (soundVoiceToggle) soundVoiceToggle.checked = Boolean(state.soundSettings && state.soundSettings.voice);
+                if (soundProfileSel && state.soundSettings) soundProfileSel.value = state.soundSettings.voiceProfile || 'russ-gravel';
             }
 
             // ==========================================
@@ -3461,20 +3643,26 @@
                 });
 
                 document.getElementById('btn-mod-double').addEventListener('click', function () {
+                    playDartClickSound('double');
                     if (!liveSession) return;
                     liveSession.modifier = liveSession.modifier === 2 ? 1 : 2;
                     renderLiveScorer();
                 });
 
                 document.getElementById('btn-mod-triple').addEventListener('click', function () {
+                    playDartClickSound('triple');
                     if (!liveSession) return;
                     liveSession.modifier = liveSession.modifier === 3 ? 1 : 3;
                     renderLiveScorer();
                 });
 
-                document.getElementById('btn-live-undo').addEventListener('click', undoLastDart);
+                document.getElementById('btn-live-undo').addEventListener('click', function () {
+                    playDartClickSound('click');
+                    undoLastDart();
+                });
 
                 document.getElementById('btn-live-next-turn').addEventListener('click', function () {
+                    playDartClickSound('click');
                     if (!liveSession) return;
                     snapshotForUndo();
                     finalizeCurrentVisit();
@@ -3484,24 +3672,34 @@
                 document.getElementById('live-numbers-grid').addEventListener('click', function (e) {
                     const numBtn = e.target.closest('[data-dart-num]');
                     if (!numBtn) return;
+                    const mod = liveSession ? liveSession.modifier : 1;
+                    playDartClickSound(mod === 3 ? 'triple' : mod === 2 ? 'double' : 'click');
                     handleDartThrow(Number(numBtn.getAttribute('data-dart-num')), null);
                 });
 
                 document.getElementById('btn-dart-0').addEventListener('click', function () {
+                    playDartClickSound('click');
                     handleDartThrow(0, 1);
                 });
 
                 document.getElementById('btn-dart-25').addEventListener('click', function () {
                     if (!liveSession) return;
-                    if (liveSession.modifier === 2) handleDartThrow(50, 1);
-                    else handleDartThrow(25, 1);
+                    if (liveSession.modifier === 2) {
+                        playDartClickSound('double');
+                        handleDartThrow(50, 1);
+                    } else {
+                        playDartClickSound('click');
+                        handleDartThrow(25, 1);
+                    }
                 });
 
                 document.getElementById('btn-dart-50').addEventListener('click', function () {
+                    playDartClickSound('double');
                     handleDartThrow(50, 1);
                 });
 
                 document.getElementById('btn-live-bust').addEventListener('click', function () {
+                    playDartClickSound('bust');
                     if (!liveSession) return;
                     snapshotForUndo();
                     const pKey = liveSession.activeThrower === 1 ? 'p1' : 'p2';
@@ -3510,6 +3708,9 @@
                     player.totalPointsScored -= scoredSoFar;
                     player.score = liveSession.visitStartScore;
                     player.opened = liveSession.visitStartOpened;
+
+                    announceScore(0, 'bust');
+
                     liveSession.currentVisit = [];
                     liveSession.activeThrower = liveSession.activeThrower === 1 ? 2 : 1;
                     const nextP = liveSession[liveSession.activeThrower === 1 ? 'p1' : 'p2'];
@@ -3525,8 +3726,48 @@
                     if (!cBtn) return;
                     const base = Number(cBtn.getAttribute('data-quick-throw-base'));
                     const mult = Number(cBtn.getAttribute('data-quick-throw-mult'));
+                    playDartClickSound(mult === 2 ? 'double' : mult === 3 ? 'triple' : 'click');
                     handleDartThrow(base, mult);
                 });
+
+                // Controlli Impostazioni Audio del Live Scorer
+                const soundClicksToggle = document.getElementById('live-sound-clicks-toggle');
+                if (soundClicksToggle) {
+                    soundClicksToggle.addEventListener('change', function (e) {
+                        if (!state.soundSettings) state.soundSettings = {};
+                        state.soundSettings.clicks = e.target.checked;
+                        saveState();
+                        if (e.target.checked) playDartClickSound('click');
+                    });
+                }
+
+                const soundVoiceToggle = document.getElementById('live-voice-toggle');
+                if (soundVoiceToggle) {
+                    soundVoiceToggle.addEventListener('change', function (e) {
+                        if (!state.soundSettings) state.soundSettings = {};
+                        state.soundSettings.voice = e.target.checked;
+                        saveState();
+                        if (e.target.checked) announceScore(100, null);
+                    });
+                }
+
+                const soundProfileSel = document.getElementById('live-voice-profile');
+                if (soundProfileSel) {
+                    soundProfileSel.addEventListener('change', function (e) {
+                        if (!state.soundSettings) state.soundSettings = {};
+                        state.soundSettings.voiceProfile = e.target.value;
+                        saveState();
+                        announceScore(140, null);
+                    });
+                }
+
+                const btnTestVoice = document.getElementById('btn-live-test-voice');
+                if (btnTestVoice) {
+                    btnTestVoice.addEventListener('click', function () {
+                        playDartClickSound('triple');
+                        announceScore(180, null);
+                    });
+                }
             }
 
             function applyPlayerCount(newCount) {
