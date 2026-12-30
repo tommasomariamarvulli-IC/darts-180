@@ -301,52 +301,112 @@
             touch-action: manipulation;
         }
 
-        /* Overlay di richiesta orientamento Landscape su dispositivi mobile in Portrait */
+        /* Overlay di richiesta orientamento Landscape su dispositivi mobile in Portrait (solo smartphone) */
         #live-orientation-warning {
             display: none;
         }
-        @media (max-width: 900px) and (orientation: portrait) {
+        @media (max-width: 767px) and (orientation: portrait) {
             #modal-live-scorer:not(.hidden) #live-orientation-warning {
                 display: flex !important;
             }
         }
 
-        /* Layout Fullscreen / Adattivo per il Live Scorer su Mobile e Tablet sia in Landscape che in Finestra */
-        @media (max-height: 550px) or (max-width: 900px) {
+        /* 1. Modalità Schermo Intero Nativo (PC, Tablet, Mobile) */
+        #modal-live-scorer:fullscreen,
+        #modal-live-scorer:-webkit-full-screen,
+        #modal-live-scorer.live-fullscreen-active {
+            background-color: #05080e !important;
+            padding: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            max-width: none !important;
+            overflow: hidden !important;
+        }
+        #modal-live-scorer:fullscreen > div,
+        #modal-live-scorer:-webkit-full-screen > div,
+        #modal-live-scorer.live-fullscreen-active > div {
+            max-width: 100vw !important;
+            width: 100% !important;
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+            height: 100dvh !important;
+            border-radius: 0 !important;
+            border: none !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            overflow: hidden !important;
+        }
+        #modal-live-scorer:fullscreen #live-scorer-main-body,
+        #modal-live-scorer:-webkit-full-screen #live-scorer-main-body,
+        #modal-live-scorer.live-fullscreen-active #live-scorer-main-body {
+            flex: 1 1 auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            overflow: hidden !important;
+            padding: 0.5rem 0.75rem !important;
+            gap: 0.35rem !important;
+        }
+
+        /* 2. Ottimizzazione Tablet (768px - 1280px sia portrait che landscape) */
+        @media (min-width: 768px) and (max-width: 1280px) {
+            #modal-live-scorer #live-header-bar {
+                padding: 0.4rem 0.8rem !important;
+            }
+            #modal-live-scorer .live-scorer-grid {
+                gap: 0.6rem !important;
+            }
+            #live-card-p1, #live-card-p2 {
+                padding: 0.6rem 0.8rem !important;
+                border-radius: 1rem !important;
+            }
+            #live-score-p1, #live-score-p2 {
+                font-size: 3.5rem !important;
+                line-height: 1 !important;
+            }
+            #modal-live-scorer .dart-num-btn {
+                min-height: 44px !important;
+                font-size: 1.35rem !important;
+            }
+            #btn-mod-double, #btn-mod-triple, #btn-live-undo, #btn-live-next-turn {
+                padding-top: 0.5rem !important;
+                padding-bottom: 0.5rem !important;
+                font-size: 0.85rem !important;
+            }
+        }
+
+        /* 3. Ottimizzazione Schermi con Altezza Ridotta / Smartphone Landscape (< 600px di altezza) */
+        @media (max-height: 580px) {
             #modal-live-scorer {
                 padding: 0 !important;
                 overflow: hidden !important;
-                height: 100vh !important;
-                height: 100dvh !important;
-                width: 100vw !important;
             }
             #modal-live-scorer > div {
                 border-radius: 0 !important;
                 border: none !important;
                 max-width: 100vw !important;
                 width: 100vw !important;
-                min-height: 100vh !important;
-                min-height: 100dvh !important;
                 height: 100dvh !important;
-                max-height: 100dvh !important;
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 overflow: hidden !important;
             }
             #modal-live-scorer #live-header-bar {
-                padding: 0.25rem 0.6rem !important;
+                padding: 0.2rem 0.5rem !important;
                 flex-shrink: 0 !important;
             }
             #modal-live-scorer #live-header-bar h3 {
-                font-size: 0.95rem !important;
+                font-size: 0.9rem !important;
                 margin: 0 !important;
             }
             #modal-live-scorer #live-header-bar button,
             #modal-live-scorer #live-header-bar label {
-                padding: 0.25rem 0.4rem !important;
-                font-size: 0.7rem !important;
-                border-radius: 0.4rem !important;
+                padding: 0.2rem 0.35rem !important;
+                font-size: 0.65rem !important;
+                border-radius: 0.35rem !important;
             }
 
             #live-scorer-main-body {
@@ -355,19 +415,17 @@
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 overflow: hidden !important;
-                padding: 0.25rem 0.5rem !important;
-                gap: 0.25rem !important;
+                padding: 0.2rem 0.4rem !important;
+                gap: 0.2rem !important;
             }
-
-            /* In modalità orizzontale/landscape, posiziona le card P1 e P2 e la tastiera in modo ultra-compatto */
             #modal-live-scorer .live-scorer-grid {
-                gap: 0.35rem !important;
+                gap: 0.3rem !important;
                 flex-shrink: 0 !important;
             }
             #live-card-p1, #live-card-p2 {
                 padding: 0.25rem 0.4rem !important;
                 gap: 0.15rem !important;
-                border-radius: 0.6rem !important;
+                border-radius: 0.5rem !important;
                 border-width: 1.5px !important;
             }
             #live-score-p1, #live-score-p2 {
@@ -383,41 +441,35 @@
                 min-height: 20px !important;
                 border-radius: 0.35rem !important;
             }
-            #live-card-p1 .pt-1\.5, #live-card-p2 .pt-1\.5 {
-                padding-top: 0.15rem !important;
-            }
             #modal-live-scorer [id^="live-p1-dart-"],
             #modal-live-scorer [id^="live-p2-dart-"] {
                 padding: 0.15rem !important;
-                border-radius: 0.4rem !important;
+                border-radius: 0.35rem !important;
             }
             #modal-live-scorer [id^="live-p1-dart-"] .font-display,
             #modal-live-scorer [id^="live-p2-dart-"] .font-display {
                 font-size: 0.85rem !important;
-                margin-top: 0 !important;
             }
-
-            /* Sezione tastiera compatta */
             #live-keypad-panel {
-                padding: 0.25rem 0.4rem !important;
-                gap: 0.2rem !important;
-                border-radius: 0.6rem !important;
+                padding: 0.2rem 0.4rem !important;
+                gap: 0.15rem !important;
+                border-radius: 0.5rem !important;
                 flex: 1 1 auto !important;
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
             }
             #modal-live-scorer .dart-num-btn {
-                min-height: 28px !important;
-                font-size: 0.95rem !important;
+                min-height: 26px !important;
+                font-size: 0.9rem !important;
                 padding: 0 !important;
-                border-radius: 0.35rem !important;
+                border-radius: 0.3rem !important;
             }
             #btn-mod-double, #btn-mod-triple, #btn-live-undo, #btn-live-next-turn {
-                padding-top: 0.25rem !important;
-                padding-bottom: 0.25rem !important;
+                padding-top: 0.2rem !important;
+                padding-bottom: 0.2rem !important;
                 font-size: 0.7rem !important;
-                border-radius: 0.4rem !important;
+                border-radius: 0.35rem !important;
             }
             #live-settings-audio-row {
                 padding-top: 0.15rem !important;
@@ -427,29 +479,6 @@
                 padding: 0.15rem 0.35rem !important;
                 font-size: 0.65rem !important;
             }
-        }
-
-        #modal-live-scorer:fullscreen,
-        #modal-live-scorer:-webkit-full-screen {
-            background-color: #05080e !important;
-            padding: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            max-width: none !important;
-            overflow: hidden !important;
-        }
-        #modal-live-scorer:fullscreen > div,
-        #modal-live-scorer:-webkit-full-screen > div {
-            max-width: none !important;
-            width: 100% !important;
-            min-height: 100vh !important;
-            min-height: 100dvh !important;
-            height: 100dvh !important;
-            border-radius: 0 !important;
-            border: none !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: space-between !important;
         }
     </style>
 </head>
@@ -2900,16 +2929,22 @@
             function enterLiveFullscreen() {
                 const modal = document.getElementById('modal-live-scorer');
                 if (!modal) return;
+                modal.classList.add('live-fullscreen-active');
                 const fsElem = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
                 if (!fsElem) {
                     const req = modal.requestFullscreen || modal.webkitRequestFullscreen || modal.msRequestFullscreen;
                     if (req) {
-                        req.call(modal).then(function () {
+                        const p = req.call(modal);
+                        if (p && typeof p.then === 'function') {
+                            p.then(function () {
+                                tryLockLandscape();
+                            }).catch(function () {
+                                // Fallback a classe CSS full viewport se il browser blocca l'API fullscreen
+                                tryLockLandscape();
+                            });
+                        } else {
                             tryLockLandscape();
-                        }).catch(function () {
-                            // Ignora blocco autoplay o restrizioni user gesture del browser
-                            tryLockLandscape();
-                        });
+                        }
                     } else {
                         tryLockLandscape();
                     }
@@ -2923,13 +2958,17 @@
                 try {
                     if (screen.orientation && typeof screen.orientation.lock === 'function') {
                         screen.orientation.lock('landscape').catch(function () {
-                            // Non supportato o richiede interazione utente specifica
+                            // Ignora se non consentito dal browser o piattaforma desktop
                         });
                     }
                 } catch (err) {}
             }
 
             function exitLiveFullscreen() {
+                const modal = document.getElementById('modal-live-scorer');
+                if (modal) {
+                    modal.classList.remove('live-fullscreen-active');
+                }
                 const fsElem = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
                 if (fsElem) {
                     const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
@@ -2948,8 +2987,8 @@
             function toggleLiveFullscreen() {
                 const modal = document.getElementById('modal-live-scorer');
                 if (!modal) return;
-                const fsElem = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
-                if (fsElem) {
+                const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || modal.classList.contains('live-fullscreen-active'));
+                if (isFs) {
                     exitLiveFullscreen();
                 } else {
                     enterLiveFullscreen();
@@ -3012,6 +3051,9 @@
                 // Ascolto cambio stato fullscreen nativo
                 const onFsChange = function () {
                     const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+                    if (!isFs && modal) {
+                        modal.classList.remove('live-fullscreen-active');
+                    }
                     updateFullscreenButton(isFs);
                 };
                 document.addEventListener('fullscreenchange', onFsChange);
