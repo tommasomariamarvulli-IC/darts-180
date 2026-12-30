@@ -1152,31 +1152,27 @@
 
                     <!-- IMPOSTAZIONI AUDIO & VOCE RUSS BRAY -->
                     <div class="pt-2.5 border-t border-pdc-border/70 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-                        <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                             <!-- Toggle Suoni Tasti -->
                             <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none">
                                 <input type="checkbox" id="live-sound-clicks-toggle" checked class="rounded border-pdc-border bg-[#101620] text-pdc-emerald focus:ring-0">
                                 <span class="font-semibold">🔊 Clic Tasti</span>
                             </label>
 
-                            <!-- Toggle Voce Annunciatore -->
+                            <!-- Toggle Voce Annunciatore Originale Russ Bray -->
                             <label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none">
                                 <input type="checkbox" id="live-voice-toggle" checked class="rounded border-pdc-border bg-[#101620] text-pdc-emerald focus:ring-0">
-                                <span class="font-semibold">🎙️ Voce Arbitro (Russ Bray)</span>
+                                <span class="font-semibold flex items-center gap-1">🎙️ Arbitro: <strong class="text-pdc-gold">Russ Bray (Voce Originale)</strong></span>
                             </label>
                         </div>
 
-                        <!-- Selettore Profilo Voce & Test -->
+                        <!-- Test Voce Russ Bray -->
                         <div class="flex items-center gap-2">
-                            <label for="live-voice-profile" class="sr-only">Timbro Voce</label>
-                            <select id="live-voice-profile" class="bg-[#101620] border border-pdc-border rounded-xl px-2.5 py-1.5 text-pdc-gold font-bold text-xs focus:outline-none focus:border-pdc-gold cursor-pointer" title="Scegli il timbro dell'annunciatore">
-                                <option value="russ-gravel">🎙️ Russ Bray (Graffiante / Basso)</option>
-                                <option value="russ-boom">💥 Russ Bray (Potente / Booming)</option>
-                                <option value="pdc-standard">🎯 PDC Referee (Energico UK)</option>
-                                <option value="system-natural">🗣️ Voce Naturale di Sistema</option>
-                            </select>
-                            <button type="button" id="btn-live-test-voice" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold transition flex items-center gap-1" title="Ascolta un esempio (es. 180!)">
-                                ▶ Prova 180
+                            <button type="button" id="btn-live-test-gameon" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold transition flex items-center gap-1" title="Ascolta Russ Bray dire 'Game On!'">
+                                ▶ Game On!
+                            </button>
+                            <button type="button" id="btn-live-test-180" class="px-2.5 py-1.5 rounded-xl bg-pdc-red/20 hover:bg-pdc-red/30 border border-pdc-red/50 text-rose-300 text-xs font-bold transition flex items-center gap-1" title="Ascolta il leggendario 180 di Russ Bray!">
+                                🔥 Prova 180!
                             </button>
                         </div>
                     </div>
@@ -2502,9 +2498,11 @@
             }
 
             // ==========================================
-            // EFFETTI AUDIO & VOCE ANNUNCIATORE (RUSS BRAY)
+            // EFFETTI AUDIO & VOCE ORIGINALE RUSS BRAY
             // ==========================================
             let audioCtx = null;
+            let currentRussAudio = null;
+
             function getAudioContext() {
                 if (!audioCtx) {
                     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -2527,7 +2525,6 @@
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
 
-                    // Frequenze per simulare l'impatto o il tocco
                     if (type === 'double') {
                         osc.type = 'triangle';
                         osc.frequency.setValueAtTime(320, now);
@@ -2560,67 +2557,50 @@
                     osc.start(now);
                     osc.stop(now + 0.2);
                 } catch (e) {
-                    // AudioContext non consentito senza interazione o non supportato
+                    // Ignorato se audio disattivato dal browser
                 }
             }
 
-            // Annunciatore Russ Bray / PDC per punteggio 3 frecce
+            // Riproduzione file audio reale Russ Bray (.wav da /sounds)
+            function playRussBrayAudio(filename, onEnd) {
+                if (!state.soundSettings || !state.soundSettings.voice) return;
+                try {
+                    if (currentRussAudio) {
+                        currentRussAudio.pause();
+                        currentRussAudio.currentTime = 0;
+                        currentRussAudio = null;
+                    }
+                    const audio = new Audio('sounds/' + filename);
+                    currentRussAudio = audio;
+                    if (onEnd) {
+                        audio.addEventListener('ended', onEnd, { once: true });
+                    }
+                    audio.play().catch(function (err) {
+                        console.warn('Riproduzione audio Russ Bray fallita:', err);
+                    });
+                } catch (err) {
+                    console.warn('Errore Audio Russ Bray:', err);
+                }
+            }
+
+            // Riproduce l'iconico "Game On!" di Russ Bray all'apertura del Live Scorer
+            function playRussBrayGameOn() {
+                playRussBrayAudio('gameon.wav', null);
+            }
+
+            // Annunciatore Russ Bray per punteggio dopo 3 frecce
             function announceScore(score, isSpecial) {
                 if (!state.soundSettings || !state.soundSettings.voice) return;
-                if (!('speechSynthesis' in window)) return;
 
-                try {
-                    window.speechSynthesis.cancel(); // Annulla frasi precedenti
+                let filename = null;
+                if (isSpecial === 'bust') {
+                    filename = '0.wav';
+                } else if (score >= 0 && score <= 180) {
+                    filename = String(score) + '.wav';
+                }
 
-                    let phrase = '';
-                    if (isSpecial === 'bust') {
-                        phrase = 'Bust!';
-                    } else if (score === 180) {
-                        phrase = 'ONE HUNDRED AND EIGHTY!';
-                    } else if (score === 0) {
-                        phrase = 'No score!';
-                    } else {
-                        phrase = String(score);
-                    }
-
-                    const utter = new SpeechSynthesisUtterance(phrase);
-                    const profile = (state.soundSettings && state.soundSettings.voiceProfile) || 'russ-gravel';
-
-                    // Cerca prima voci inglesi (UK o US)
-                    const voices = window.speechSynthesis.getVoices();
-                    const enUk = voices.find(function (v) { return v.lang.indexOf('en-GB') !== -1 || v.lang.indexOf('en_GB') !== -1; });
-                    const enAny = voices.find(function (v) { return v.lang.indexOf('en') === 0; });
-                    const chosenVoice = enUk || enAny || (voices.length > 0 ? voices[0] : null);
-
-                    if (chosenVoice) utter.voice = chosenVoice;
-                    utter.lang = chosenVoice ? chosenVoice.lang : 'en-GB';
-
-                    // Parametri per simulare il celebre timbro rauco e profondo di Russ Bray
-                    if (profile === 'russ-gravel') {
-                        // Basso, ruvido e scandito
-                        utter.pitch = score === 180 ? 0.65 : 0.55;
-                        utter.rate = score === 180 ? 0.85 : 0.88;
-                        utter.volume = 1.0;
-                    } else if (profile === 'russ-boom') {
-                        // Molto basso e possente
-                        utter.pitch = 0.45;
-                        utter.rate = 0.82;
-                        utter.volume = 1.0;
-                    } else if (profile === 'pdc-standard') {
-                        // Timbro arbitro televisivo PDC (chiaro ed energico)
-                        utter.pitch = 0.8;
-                        utter.rate = 1.0;
-                        utter.volume = 1.0;
-                    } else {
-                        // Sistema naturale
-                        utter.pitch = 1.0;
-                        utter.rate = 1.0;
-                        utter.volume = 1.0;
-                    }
-
-                    window.speechSynthesis.speak(utter);
-                } catch (err) {
-                    console.warn('Sintesi vocale non riuscita:', err);
+                if (filename) {
+                    playRussBrayAudio(filename, null);
                 }
             }
 
@@ -2690,6 +2670,9 @@
 
                 const modal = document.getElementById('modal-live-scorer');
                 if (modal) modal.classList.remove('hidden');
+
+                // Riproduce l'originale "Game On!" di Russ Bray all'apertura del Live Scorer
+                playRussBrayGameOn();
 
                 renderLiveScorer();
             }
@@ -3093,11 +3076,9 @@
                 // Sincronizza controlli audio nel Live Scorer
                 const soundClicksToggle = document.getElementById('live-sound-clicks-toggle');
                 const soundVoiceToggle = document.getElementById('live-voice-toggle');
-                const soundProfileSel = document.getElementById('live-voice-profile');
 
                 if (soundClicksToggle) soundClicksToggle.checked = Boolean(state.soundSettings && state.soundSettings.clicks);
                 if (soundVoiceToggle) soundVoiceToggle.checked = Boolean(state.soundSettings && state.soundSettings.voice);
-                if (soundProfileSel && state.soundSettings) soundProfileSel.value = state.soundSettings.voiceProfile || 'russ-gravel';
             }
 
             // ==========================================
@@ -3747,23 +3728,21 @@
                         if (!state.soundSettings) state.soundSettings = {};
                         state.soundSettings.voice = e.target.checked;
                         saveState();
-                        if (e.target.checked) announceScore(100, null);
+                        if (e.target.checked) playRussBrayGameOn();
                     });
                 }
 
-                const soundProfileSel = document.getElementById('live-voice-profile');
-                if (soundProfileSel) {
-                    soundProfileSel.addEventListener('change', function (e) {
-                        if (!state.soundSettings) state.soundSettings = {};
-                        state.soundSettings.voiceProfile = e.target.value;
-                        saveState();
-                        announceScore(140, null);
+                const btnTestGameOn = document.getElementById('btn-live-test-gameon');
+                if (btnTestGameOn) {
+                    btnTestGameOn.addEventListener('click', function () {
+                        playDartClickSound('click');
+                        playRussBrayGameOn();
                     });
                 }
 
-                const btnTestVoice = document.getElementById('btn-live-test-voice');
-                if (btnTestVoice) {
-                    btnTestVoice.addEventListener('click', function () {
+                const btnTest180 = document.getElementById('btn-live-test-180');
+                if (btnTest180) {
+                    btnTest180.addEventListener('click', function () {
                         playDartClickSound('triple');
                         announceScore(180, null);
                     });

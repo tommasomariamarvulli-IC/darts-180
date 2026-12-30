@@ -1,11 +1,14 @@
-const CACHE_NAME = 'darts-180-v1';
+const CACHE_NAME = 'darts-180-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './sounds/gameon.wav',
+  './sounds/0.wav',
+  './sounds/180.wav'
 ];
 
 self.addEventListener('install', (event) => {
