@@ -357,25 +357,26 @@
                 flex-shrink: 0 !important;
             }
             #live-card-p1, #live-card-p2 {
-                padding: 0.4rem 0.6rem !important;
-                border-radius: 0.75rem !important;
+                padding: 0.45rem 0.75rem !important;
+                border-radius: 0.85rem !important;
             }
             #live-score-p1, #live-score-p2 {
-                font-size: clamp(2.2rem, 5vh, 4rem) !important;
-                line-height: 1 !important;
+                font-size: clamp(3.2rem, 7.5vh, 5.5rem) !important;
+                line-height: 0.95 !important;
+                font-weight: 900 !important;
             }
             #modal-live-scorer .dart-num-btn {
-                min-height: clamp(32px, 5vh, 48px) !important;
-                font-size: clamp(1rem, 2vh, 1.35rem) !important;
+                min-height: clamp(32px, 4.6vh, 46px) !important;
+                font-size: clamp(1rem, 1.9vh, 1.35rem) !important;
             }
             #btn-mod-double, #btn-mod-triple, #btn-live-undo, #btn-live-next-turn {
-                padding-top: clamp(0.3rem, 1vh, 0.6rem) !important;
-                padding-bottom: clamp(0.3rem, 1vh, 0.6rem) !important;
-                font-size: clamp(0.72rem, 1.5vh, 0.9rem) !important;
+                padding-top: clamp(0.25rem, 0.8vh, 0.5rem) !important;
+                padding-bottom: clamp(0.25rem, 0.8vh, 0.5rem) !important;
+                font-size: clamp(0.72rem, 1.4vh, 0.88rem) !important;
             }
             #live-keypad-panel {
-                padding: 0.4rem 0.6rem !important;
-                gap: 0.3rem !important;
+                padding: 0.35rem 0.6rem !important;
+                gap: 0.25rem !important;
                 flex: 1 1 auto !important;
                 display: flex !important;
                 flex-direction: column !important;
@@ -1211,31 +1212,31 @@
                         </div>
 
                         <!-- Zona Punteggio Residuo + Badge e Statistiche Verticali Affiancate -->
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-3 items-center">
-                            <!-- Colonna Punteggio e Indicazioni -->
-                            <div class="md:col-span-8 flex flex-col justify-center">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div id="live-score-p1" class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-none tracking-tight">501</div>
-                                    <div class="text-right min-w-0">
+                        <div class="grid grid-cols-12 gap-1.5 sm:gap-2.5 items-center">
+                            <!-- Colonna Punteggio e Indicazioni (spazio maggiorato a 9 colonne) -->
+                            <div class="col-span-8 sm:col-span-9 flex flex-col justify-center">
+                                <div class="flex items-baseline justify-between gap-1">
+                                    <div id="live-score-p1" class="font-display font-black text-white leading-none tracking-tight">501</div>
+                                    <div class="text-right min-w-0 pr-1">
                                         <div id="live-open-badge-p1" class="text-[9px] sm:text-xs font-bold uppercase tracking-wider mb-0.5"></div>
-                                        <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase font-semibold">Residuo</div>
+                                        <div class="text-[8px] sm:text-[9px] text-slate-500 uppercase font-semibold">Residuo</div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Colonna Statistiche Verticali -->
-                            <div class="md:col-span-4 flex md:flex-col gap-1 sm:gap-1.5 border-t md:border-t-0 md:border-l border-pdc-border/60 pt-1.5 md:pt-0 md:pl-2.5">
-                                <div class="flex-1 bg-[#101620] rounded-lg sm:rounded-xl p-1 sm:p-2 text-center border border-slate-800">
-                                    <div class="text-[8px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wider">Media 3F</div>
-                                    <div id="live-avg-p1" class="font-display text-xs sm:text-lg font-bold text-sky-300">0.0</div>
+                            <!-- Colonna Statistiche Verticali (compatte a 3 colonne) -->
+                            <div class="col-span-4 sm:col-span-3 flex flex-col gap-1 border-l border-pdc-border/60 pl-1.5 sm:pl-2">
+                                <div class="bg-[#101620] rounded-lg p-0.5 sm:p-1 text-center border border-slate-800">
+                                    <div class="text-[7px] sm:text-[8px] text-slate-400 font-bold uppercase tracking-wider leading-none">Media</div>
+                                    <div id="live-avg-p1" class="font-display text-xs sm:text-sm font-bold text-sky-300">0.0</div>
                                 </div>
-                                <div class="flex-1 bg-[#101620] rounded-lg sm:rounded-xl p-1 sm:p-2 text-center border border-slate-800">
-                                    <div class="text-[8px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wider">Max 3F</div>
-                                    <div id="live-max-p1" class="font-display text-xs sm:text-lg font-bold text-pdc-gold">0</div>
+                                <div class="bg-[#101620] rounded-lg p-0.5 sm:p-1 text-center border border-slate-800">
+                                    <div class="text-[7px] sm:text-[8px] text-slate-400 font-bold uppercase tracking-wider leading-none">Max</div>
+                                    <div id="live-max-p1" class="font-display text-xs sm:text-sm font-bold text-pdc-gold">0</div>
                                 </div>
-                                <div class="flex-1 bg-[#101620] rounded-lg sm:rounded-xl p-1 sm:p-2 text-center border border-slate-800">
-                                    <div class="text-[8px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wider">Frecce</div>
-                                    <div id="live-darts-p1" class="font-display text-xs sm:text-lg font-bold text-slate-200">0</div>
+                                <div class="bg-[#101620] rounded-lg p-0.5 sm:p-1 text-center border border-slate-800">
+                                    <div class="text-[7px] sm:text-[8px] text-slate-400 font-bold uppercase tracking-wider leading-none">Frecce</div>
+                                    <div id="live-darts-p1" class="font-display text-xs sm:text-sm font-bold text-slate-200">0</div>
                                 </div>
                             </div>
                         </div>
@@ -1279,31 +1280,31 @@
                         </div>
 
                         <!-- Zona Punteggio Residuo + Badge e Statistiche Verticali Affiancate -->
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-3 items-center">
-                            <!-- Colonna Punteggio e Indicazioni -->
-                            <div class="md:col-span-8 flex flex-col justify-center">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div id="live-score-p2" class="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-none tracking-tight">501</div>
-                                    <div class="text-right min-w-0">
+                        <div class="grid grid-cols-12 gap-1.5 sm:gap-2.5 items-center">
+                            <!-- Colonna Punteggio e Indicazioni (spazio maggiorato a 9 colonne) -->
+                            <div class="col-span-8 sm:col-span-9 flex flex-col justify-center">
+                                <div class="flex items-baseline justify-between gap-1">
+                                    <div id="live-score-p2" class="font-display font-black text-white leading-none tracking-tight">501</div>
+                                    <div class="text-right min-w-0 pr-1">
                                         <div id="live-open-badge-p2" class="text-[9px] sm:text-xs font-bold uppercase tracking-wider mb-0.5"></div>
-                                        <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase font-semibold">Residuo</div>
+                                        <div class="text-[8px] sm:text-[9px] text-slate-500 uppercase font-semibold">Residuo</div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Colonna Statistiche Verticali -->
-                            <div class="md:col-span-4 flex md:flex-col gap-1 sm:gap-1.5 border-t md:border-t-0 md:border-l border-pdc-border/60 pt-1.5 md:pt-0 md:pl-2.5">
-                                <div class="flex-1 bg-[#101620] rounded-lg sm:rounded-xl p-1 sm:p-2 text-center border border-slate-800">
-                                    <div class="text-[8px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wider">Media 3F</div>
-                                    <div id="live-avg-p2" class="font-display text-xs sm:text-lg font-bold text-sky-300">0.0</div>
+                            <!-- Colonna Statistiche Verticali (compatte a 3 colonne) -->
+                            <div class="col-span-4 sm:col-span-3 flex flex-col gap-1 border-l border-pdc-border/60 pl-1.5 sm:pl-2">
+                                <div class="bg-[#101620] rounded-lg p-0.5 sm:p-1 text-center border border-slate-800">
+                                    <div class="text-[7px] sm:text-[8px] text-slate-400 font-bold uppercase tracking-wider leading-none">Media</div>
+                                    <div id="live-avg-p2" class="font-display text-xs sm:text-sm font-bold text-sky-300">0.0</div>
                                 </div>
-                                <div class="flex-1 bg-[#101620] rounded-lg sm:rounded-xl p-1 sm:p-2 text-center border border-slate-800">
-                                    <div class="text-[8px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wider">Max 3F</div>
-                                    <div id="live-max-p2" class="font-display text-xs sm:text-lg font-bold text-pdc-gold">0</div>
+                                <div class="bg-[#101620] rounded-lg p-0.5 sm:p-1 text-center border border-slate-800">
+                                    <div class="text-[7px] sm:text-[8px] text-slate-400 font-bold uppercase tracking-wider leading-none">Max</div>
+                                    <div id="live-max-p2" class="font-display text-xs sm:text-sm font-bold text-pdc-gold">0</div>
                                 </div>
-                                <div class="flex-1 bg-[#101620] rounded-lg sm:rounded-xl p-1 sm:p-2 text-center border border-slate-800">
-                                    <div class="text-[8px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-wider">Frecce</div>
-                                    <div id="live-darts-p2" class="font-display text-xs sm:text-lg font-bold text-slate-200">0</div>
+                                <div class="bg-[#101620] rounded-lg p-0.5 sm:p-1 text-center border border-slate-800">
+                                    <div class="text-[7px] sm:text-[8px] text-slate-400 font-bold uppercase tracking-wider leading-none">Frecce</div>
+                                    <div id="live-darts-p2" class="font-display text-xs sm:text-sm font-bold text-slate-200">0</div>
                                 </div>
                             </div>
                         </div>
