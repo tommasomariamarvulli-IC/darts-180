@@ -306,7 +306,7 @@
             display: none !important;
         }
 
-        /* 1. Modalità Schermo Intero Nativo (PC, Tablet, Mobile) */
+        /* 1. Modalità Schermo Intero Nativo e Contenitore Adattivo */
         #modal-live-scorer:fullscreen,
         #modal-live-scorer:-webkit-full-screen,
         #modal-live-scorer.live-fullscreen-active {
@@ -330,7 +330,7 @@
             border: none !important;
             display: flex !important;
             flex-direction: column !important;
-            justify-content: space-between !important;
+            justify-content: flex-start !important;
             overflow: hidden !important;
         }
         #modal-live-scorer:fullscreen #live-scorer-main-body,
@@ -340,39 +340,50 @@
             display: flex !important;
             flex-direction: column !important;
             justify-content: space-between !important;
-            overflow: hidden !important;
-            padding: 0.5rem 0.75rem !important;
-            gap: 0.35rem !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            padding: 0.35rem 0.6rem !important;
+            gap: 0.25rem !important;
         }
 
-        /* 2. Ottimizzazione Tablet (768px - 1280px sia portrait che landscape) */
-        @media (min-width: 768px) and (max-width: 1280px) {
+        /* 2. Layout Adattivo e Flessibile per Tablet e PC (quando l'altezza è standard o ampia) */
+        @media (min-height: 581px) {
             #modal-live-scorer #live-header-bar {
-                padding: 0.4rem 0.8rem !important;
+                padding: 0.35rem 0.75rem !important;
+                flex-shrink: 0 !important;
             }
             #modal-live-scorer .live-scorer-grid {
-                gap: 0.6rem !important;
+                gap: 0.5rem !important;
+                flex-shrink: 0 !important;
             }
             #live-card-p1, #live-card-p2 {
-                padding: 0.6rem 0.8rem !important;
-                border-radius: 1rem !important;
+                padding: 0.4rem 0.6rem !important;
+                border-radius: 0.75rem !important;
             }
             #live-score-p1, #live-score-p2 {
-                font-size: 3.5rem !important;
+                font-size: clamp(2.2rem, 5vh, 4rem) !important;
                 line-height: 1 !important;
             }
             #modal-live-scorer .dart-num-btn {
-                min-height: 44px !important;
-                font-size: 1.35rem !important;
+                min-height: clamp(32px, 5vh, 48px) !important;
+                font-size: clamp(1rem, 2vh, 1.35rem) !important;
             }
             #btn-mod-double, #btn-mod-triple, #btn-live-undo, #btn-live-next-turn {
-                padding-top: 0.5rem !important;
-                padding-bottom: 0.5rem !important;
-                font-size: 0.85rem !important;
+                padding-top: clamp(0.3rem, 1vh, 0.6rem) !important;
+                padding-bottom: clamp(0.3rem, 1vh, 0.6rem) !important;
+                font-size: clamp(0.72rem, 1.5vh, 0.9rem) !important;
+            }
+            #live-keypad-panel {
+                padding: 0.4rem 0.6rem !important;
+                gap: 0.3rem !important;
+                flex: 1 1 auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
             }
         }
 
-        /* 3. Ottimizzazione Schermi con Altezza Ridotta / Smartphone Landscape (< 600px di altezza) */
+        /* 3. Layout Ultra-Compatto per Smartphone o Schermi Bassi (< 580px di altezza o finestre ridotte) */
         @media (max-height: 580px) {
             #modal-live-scorer {
                 padding: 0 !important;
@@ -390,16 +401,16 @@
                 overflow: hidden !important;
             }
             #modal-live-scorer #live-header-bar {
-                padding: 0.2rem 0.5rem !important;
+                padding: 0.15rem 0.4rem !important;
                 flex-shrink: 0 !important;
             }
             #modal-live-scorer #live-header-bar h3 {
-                font-size: 0.9rem !important;
+                font-size: 0.85rem !important;
                 margin: 0 !important;
             }
             #modal-live-scorer #live-header-bar button,
             #modal-live-scorer #live-header-bar label {
-                padding: 0.2rem 0.35rem !important;
+                padding: 0.15rem 0.3rem !important;
                 font-size: 0.65rem !important;
                 border-radius: 0.35rem !important;
             }
@@ -409,70 +420,71 @@
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
-                overflow: hidden !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
                 padding: 0.2rem 0.4rem !important;
-                gap: 0.2rem !important;
+                gap: 0.15rem !important;
             }
             #modal-live-scorer .live-scorer-grid {
-                gap: 0.3rem !important;
+                gap: 0.25rem !important;
                 flex-shrink: 0 !important;
             }
             #live-card-p1, #live-card-p2 {
-                padding: 0.25rem 0.4rem !important;
-                gap: 0.15rem !important;
+                padding: 0.2rem 0.35rem !important;
+                gap: 0.1rem !important;
                 border-radius: 0.5rem !important;
                 border-width: 1.5px !important;
             }
             #live-score-p1, #live-score-p2 {
-                font-size: 1.85rem !important;
+                font-size: 1.7rem !important;
                 line-height: 1 !important;
             }
             #live-name-p1, #live-name-p2 {
-                font-size: 0.85rem !important;
+                font-size: 0.8rem !important;
             }
             #live-checkout-p1, #live-checkout-p2 {
-                padding: 0.1rem 0.3rem !important;
-                font-size: 0.7rem !important;
-                min-height: 20px !important;
-                border-radius: 0.35rem !important;
+                padding: 0.05rem 0.25rem !important;
+                font-size: 0.68rem !important;
+                min-height: 18px !important;
+                border-radius: 0.3rem !important;
             }
             #modal-live-scorer [id^="live-p1-dart-"],
             #modal-live-scorer [id^="live-p2-dart-"] {
-                padding: 0.15rem !important;
-                border-radius: 0.35rem !important;
+                padding: 0.1rem !important;
+                border-radius: 0.3rem !important;
             }
             #modal-live-scorer [id^="live-p1-dart-"] .font-display,
             #modal-live-scorer [id^="live-p2-dart-"] .font-display {
-                font-size: 0.85rem !important;
+                font-size: 0.8rem !important;
             }
             #live-keypad-panel {
-                padding: 0.2rem 0.4rem !important;
+                padding: 0.15rem 0.35rem !important;
                 gap: 0.15rem !important;
-                border-radius: 0.5rem !important;
+                border-radius: 0.45rem !important;
                 flex: 1 1 auto !important;
                 display: flex !important;
                 flex-direction: column !important;
                 justify-content: space-between !important;
             }
             #modal-live-scorer .dart-num-btn {
-                min-height: 26px !important;
-                font-size: 0.9rem !important;
+                min-height: 24px !important;
+                font-size: 0.85rem !important;
                 padding: 0 !important;
-                border-radius: 0.3rem !important;
+                border-radius: 0.25rem !important;
             }
             #btn-mod-double, #btn-mod-triple, #btn-live-undo, #btn-live-next-turn {
-                padding-top: 0.2rem !important;
-                padding-bottom: 0.2rem !important;
-                font-size: 0.7rem !important;
-                border-radius: 0.35rem !important;
+                padding-top: 0.15rem !important;
+                padding-bottom: 0.15rem !important;
+                font-size: 0.68rem !important;
+                border-radius: 0.3rem !important;
             }
             #live-settings-audio-row {
-                padding-top: 0.15rem !important;
-                font-size: 0.65rem !important;
+                padding-top: 0.1rem !important;
+                font-size: 0.62rem !important;
             }
             #live-settings-audio-row button {
-                padding: 0.15rem 0.35rem !important;
-                font-size: 0.65rem !important;
+                padding: 0.1rem 0.3rem !important;
+                font-size: 0.62rem !important;
             }
         }
     </style>
@@ -3165,6 +3177,7 @@
                     if (visitSum > player.maxVisit) player.maxVisit = visitSum;
                     player.legs++;
 
+                    // Salva i residui del leg appena chiuso per la classifica dei gironi
                     if (pKey === 'p1') {
                         liveSession.lastClosingResidualP1 = 0;
                         liveSession.lastClosingResidualP2 = opponent.score;
@@ -3172,6 +3185,9 @@
                         liveSession.lastClosingResidualP2 = 0;
                         liveSession.lastClosingResidualP1 = opponent.score;
                     }
+
+                    // Quando un giocatore chiude un leg, il punteggio dell'avversario viene azzerato
+                    opponent.score = 0;
 
                     liveSession.visitHistory.unshift('🎯 ' + getPlayerName(liveSession[pKey + 'Id']) + ' CHIUDE con ' + label + ' (' + visitSum + ')');
                     
